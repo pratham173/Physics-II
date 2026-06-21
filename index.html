@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMT Module 1 Masterclass</title>
+  <style>
+    :root {
+      --ink: #132338;
+      --soft-ink: #506177;
+      --paper: #f6f1e8;
+      --card: rgba(255, 252, 247, 0.95);
+      --brand: #183a5a;
+      --brand-2: #285b86;
+      --accent: #c46b31;
+      --accent-soft: #f4dfcf;
+      --mint: #dfeee7;
+      --line: rgba(19, 35, 56, 0.12);
+      --shadow: 0 18px 40px rgba(19, 35, 56, 0.1);
+      --radius: 22px;
+      --display: "Palatino Linotype", Georgia, serif;
+      --body: "Segoe UI", "Trebuchet MS", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body);
+      color: var(--ink);
+      line-height: 1.7;
+      background:
+        radial-gradient(circle at top left, rgba(196, 107, 49, 0.16), transparent 25%),
+        radial-gradient(circle at top right, rgba(24, 58, 90, 0.16), transparent 28%),
+        linear-gradient(180deg, #fbf8f2, #f2ebe1);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 241, 232, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner,
+    .container {
+      width: min(1240px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-mark {
+      width: 2.5rem;
+      height: 2.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 0.9rem;
+      color: #fff;
+      font-family: var(--display);
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: var(--shadow);
+    }
+
+    .topbar input {
+      width: min(420px, 100%);
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.85);
+      font: inherit;
+      color: var(--ink);
+    }
+
+    .container {
+      padding: 1.3rem 0 3rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-card,
+    .side-card,
+    .panel,
+    .mini-card,
+    .lesson-card,
+    .formula-card,
+    .question-card {
+      background: var(--card);
+      border: 1px solid rgba(19, 35, 56, 0.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 2rem;
+      color: #f8f4ed;
+      background:
+        linear-gradient(135deg, rgba(24, 58, 90, 0.97), rgba(40, 91, 134, 0.92)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      right: -70px;
+      bottom: -80px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-bottom: 0.8rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      line-height: 1.12;
+      font-family: var(--display);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      margin-bottom: 0.9rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 2.2vw, 2.35rem);
+      margin-bottom: 0.8rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.55rem;
+    }
+
+    p {
+      margin: 0.55rem 0;
+    }
+
+    .hero-copy {
+      font-size: 1.04rem;
+      max-width: 48rem;
+    }
+
+    .pill-row,
+    .cta-row,
+    .nav-links,
+    .tag-row {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.92rem;
+    }
+
+    .cta-row {
+      margin-top: 1rem;
+    }
+
+    .cta {
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.1rem;
+      border-radius: 999px;
+    }
+
+    .cta.primary {
+      background: #f5eadc;
+      color: var(--brand);
+    }
+
+    .cta.secondary {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+
+    .side-card {
+      padding: 1.35rem;
+      display: grid;
+      gap: 0.95rem;
+      background: linear-gradient(180deg, rgba(255, 252, 247, 0.98), rgba(243, 237, 227, 0.98));
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      padding: 0.55rem 0.8rem;
+      border-radius: 999px;
+      background: #d9e5f0;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 1.2rem;
+    }
+
+    .rail {
+      position: sticky;
+      top: 5.8rem;
+      height: fit-content;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .mini-card,
+    .panel {
+      padding: 1.2rem;
+    }
+
+    .main {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .panel {
+      scroll-margin-top: 6rem;
+    }
+
+    .panel-head {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+      align-items: center;
+    }
+
+    .page-tag,
+    .topic-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.34rem 0.64rem;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .page-tag {
+      background: #d7e4ef;
+    }
+
+    .topic-tag {
+      background: var(--accent-soft);
+    }
+
+    .explain-grid,
+    .formula-grid,
+    .question-grid,
+    .roadmap-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .explain-grid,
+    .formula-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .question-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .roadmap-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lesson-card,
+    .formula-card,
+    .question-card {
+      padding: 1rem;
+    }
+
+    .plain-box,
+    .exam-box,
+    .warn-box,
+    .good-box {
+      padding: 0.95rem 1rem;
+      border-radius: 16px;
+      margin: 1rem 0;
+    }
+
+    .plain-box {
+      background: rgba(24, 58, 90, 0.06);
+      border-left: 4px solid var(--brand);
+    }
+
+    .exam-box {
+      background: rgba(196, 107, 49, 0.09);
+      border-left: 4px solid var(--accent);
+    }
+
+    .warn-box {
+      background: rgba(196, 48, 48, 0.07);
+      border-left: 4px solid #b33c3c;
+    }
+
+    .good-box {
+      background: rgba(104, 143, 113, 0.09);
+      border-left: 4px solid #5e8a67;
+    }
+
+    .latex,
+    .latex-inline {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.84);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      margin: 0.8rem 0;
+    }
+
+    .latex-inline {
+      padding: 0.55rem 0.8rem;
+    }
+
+    .latex-code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.9rem;
+      color: var(--soft-ink);
+      margin-top: 0.4rem;
+      word-break: break-word;
+    }
+
+    .steps {
+      margin: 0.5rem 0 0 1.15rem;
+      padding: 0;
+    }
+
+    .steps li + li {
+      margin-top: 0.45rem;
+    }
+
+    .small {
+      color: var(--soft-ink);
+      font-size: 0.93rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.8rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--soft-ink);
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 0.85rem 0.95rem;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    details + details {
+      margin-top: 0.8rem;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .memory-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .memory-item {
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(245, 239, 229, 0.95));
+    }
+
+    .hidden-by-search {
+      display: none !important;
+    }
+
+    .footer {
+      padding: 1rem 0 0;
+      color: var(--soft-ink);
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .layout,
+      .explain-grid,
+      .formula-grid,
+      .question-grid,
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar-inner,
+      .container {
+        width: min(100% - 1rem, 1240px);
+      }
+
+      .hero-card,
+      .side-card,
+      .mini-card,
+      .panel {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [["\\(", "\\)"], ["$", "$"]],
+        displayMath: [["\\[", "\\]"]]
+      },
+      options: {
+        skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+      }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">EM</div>
+        <div>EMT Module 1 Masterclass</div>
+      </div>
+      <input id="searchInput" type="search" placeholder="Search any topic: Gauss, Laplace, spherical, Poynting, Maxwell...">
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Physics 2 | Electromagnetism | Built for your June 23, 2026 exam</div>
+        <h1>This version teaches the chapter, not just lists it.</h1>
+        <p class="hero-copy">
+          Every part below now follows the same pattern: what the idea means in plain words, what formula the examiner expects,
+          why the formula looks like that, where students usually get confused, and how to solve the module questions step by step.
+        </p>
+        <div class="pill-row">
+          <div class="pill">Uses LaTeX math throughout</div>
+          <div class="pill">Covers module flow from coordinates to EM waves</div>
+          <div class="pill">Includes worked solutions from the module</div>
+        </div>
+        <div class="cta-row">
+          <a class="cta primary" href="#roadmap">Start with study plan</a>
+          <a class="cta secondary" href="#coordinates">Begin teaching mode</a>
+          <a class="cta secondary" href="#solved">Jump to solved questions</a>
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <h2>How To Study From This</h2>
+        <p class="small">
+          Read each section in order. For every formula box, first understand the words above it, then read the LaTeX formula, then say it aloud once in your own words.
+        </p>
+        <nav class="nav-links">
+          <a href="#roadmap">Plan</a>
+          <a href="#coordinates">Coordinates</a>
+          <a href="#vector">Vector ideas</a>
+          <a href="#electrostatics">Electrostatics</a>
+          <a href="#potential">Potential</a>
+          <a href="#magnetism">Magnetism</a>
+          <a href="#waves">EM waves</a>
+          <a href="#solved">Solutions</a>
+        </nav>
+        <div class="warn-box">
+          <strong>If formulas do not render:</strong> the page is using LaTeX through MathJax. Keep internet on while opening it once so the math script loads.
+        </div>
+      </aside>
+    </section>
+
+    <div class="layout">
+      <aside class="rail">
+        <div class="mini-card">
+          <h3>Big scoring idea</h3>
+          <p>
+            In this module, marks mostly come from recognizing <strong>symmetry</strong>, choosing the correct law, and writing the
+            final relation cleanly with units.
+          </p>
+        </div>
+        <div class="mini-card">
+          <h3>Questions examiners like</h3>
+          <ul class="steps">
+            <li>Define and explain gradient, divergence, curl physically.</li>
+            <li>Apply Gauss law to sphere, cylinder, plane sheet.</li>
+            <li>Solve Laplace equation for plates, coaxial cable, sphere.</li>
+            <li>State and explain Maxwell equations.</li>
+            <li>Show that EM waves are transverse.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h3>Common mistakes</h3>
+          <ul class="steps">
+            <li>Mixing up \( \theta \) and \( \phi \) in spherical coordinates.</li>
+            <li>Forgetting the extra geometry factors like \( \rho \) or \( r\sin\theta \).</li>
+            <li>Using Gauss law without symmetry.</li>
+            <li>Writing formulas without explaining what the symbols mean.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section id="roadmap" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Study plan</span>
+            <span class="topic-tag">June 21 to June 23</span>
+          </div>
+          <h2>Fast Plan For The Next Two Days</h2>
+          <div class="roadmap-grid">
+            <div class="lesson-card">
+              <h3>June 21 night</h3>
+              <p>Finish <strong>coordinates</strong>, <strong>vector meaning</strong>, and <strong>electrostatics basics</strong>.</p>
+              <ul class="steps">
+                <li>Memorize the three coordinate systems.</li>
+                <li>Understand what gradient, divergence, and curl really mean.</li>
+                <li>Practice Gauss law results for sphere, wire, and plane sheet.</li>
+              </ul>
+            </div>
+            <div class="lesson-card">
+              <h3>June 22</h3>
+              <p>Finish <strong>potential</strong>, <strong>Laplace equation</strong>, <strong>magnetism</strong>, and <strong>Maxwell equations</strong>.</p>
+              <ul class="steps">
+                <li>Learn why \( \nabla^2 V = 0 \) gives different answers in different geometries.</li>
+                <li>Write all four Maxwell equations from memory.</li>
+                <li>Do the worked magnetism questions once.</li>
+              </ul>
+            </div>
+            <div class="lesson-card">
+              <h3>June 23 morning</h3>
+              <p>Finish <strong>EM waves</strong> and quickly revise the solved numericals.</p>
+              <ul class="steps">
+                <li>Remember \( E \perp B \perp k \).</li>
+                <li>Remember \( E/B = c \).</li>
+                <li>Revise intensity, Poynting vector, and energy density.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="exam-box">
+            <strong>High-yield cluster:</strong> if time gets very short, study Gauss law, Laplace equation, Maxwell equations, and EM wave properties first.
+          </div>
+        </section>
+
+        <section id="coordinates" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Module pages 27-35</span>
+            <span class="topic-tag">Coordinates and geometry</span>
+          </div>
+          <h2>1. Coordinate Systems: Why This Comes First</h2>
+          <p>
+            Electromagnetism is geometry-heavy. The field around a point charge spreads equally in all directions, so spherical coordinates fit naturally.
+            The field around a long wire wraps around a line, so cylindrical coordinates fit naturally. The field between flat plates changes in a straight direction,
+            so Cartesian coordinates fit naturally.
+          </p>
+
+          <div class="plain-box">
+            <strong>Plain meaning:</strong> we do not choose coordinates for beauty. We choose them because they make the mathematics match the shape of the physical system.
+          </div>
+
+          <div class="explain-grid">
+            <div class="lesson-card">
+              <h3>Cartesian coordinates</h3>
+              <p>
+                Use these when the geometry is box-like, flat, or varies in straight directions. Example: parallel plate capacitor.
+              </p>
+              <div class="latex">
+                \[
+                (q_1, q_2, q_3) = (x, y, z), \qquad
+                (h_x, h_y, h_z) = (1,1,1)
+                \]
+                <div class="latex-code">LaTeX: \((q_1, q_2, q_3) = (x, y, z), \ (h_x, h_y, h_z) = (1,1,1)\)</div>
+              </div>
+            </div>
+            <div class="lesson-card">
+              <h3>Cylindrical coordinates</h3>
+              <p>
+                Use these when there is an axis or circular symmetry. Example: coaxial cable, long wire, conducting cylinder.
+              </p>
+              <div class="latex">
+                \[
+                (q_1, q_2, q_3) = (\rho, \phi, z), \qquad
+                (h_\rho, h_\phi, h_z) = (1,\rho,1)
+                \]
+                <div class="latex-code">LaTeX: \((q_1, q_2, q_3) = (\rho, \phi, z), \ (h_\rho, h_\phi, h_z) = (1,\rho,1)\)</div>
+              </div>
+            </div>
+            <div class="lesson-card">
+              <h3>Spherical coordinates</h3>
+              <p>
+                Use these when the system is centered around one point. Example: point charge, conducting sphere, spherical shell.
+              </p>
+              <div class="latex">
+                \[
+                (q_1, q_2, q_3) = (r, \theta, \phi), \qquad
+                (h_r, h_\theta, h_\phi) = (1,r,r\sin\theta)
+                \]
+                <div class="latex-code">LaTeX: \((q_1, q_2, q_3) = (r, \theta, \phi), \ (h_r, h_\theta, h_\phi) = (1,r,r\sin\theta)\)</div>
+              </div>
+            </div>
+            <div class="lesson-card">
+              <h3>One detail students forget</h3>
+              <p>
+                In spherical coordinates, \( \theta \) is measured from the positive z-axis, not from the x-axis. \( \phi \) is measured in the xy-plane from the x-axis.
+              </p>
+              <div class="good-box">
+                <strong>Memory trick:</strong> \( \theta \) tilts downward from the top, while \( \phi \) spins around horizontally.
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h3>General orthogonal curvilinear relations</h3>
+            <p>
+              The scale factors tell you how much a tiny movement in coordinate space becomes a real physical distance. This is why geometry changes the formulas.
+            </p>
+            <div class="latex">
+              \[
+              d\vec{l} = h_1\,dq_1\,\hat{a}_1 + h_2\,dq_2\,\hat{a}_2 + h_3\,dq_3\,\hat{a}_3
+              \]
+              \[
+              dV = h_1 h_2 h_3\,dq_1\,dq_2\,dq_3
+              \]
+              <div class="latex-code">LaTeX: \(d\vec{l} = h_1\,dq_1\,\hat{a}_1 + h_2\,dq_2\,\hat{a}_2 + h_3\,dq_3\,\hat{a}_3\)</div>
+            </div>
+          </div>
+
+          <details>
+            <summary>Most useful conversion formulas</summary>
+            <div class="latex">
+              \[
+              \rho = \sqrt{x^2 + y^2}, \qquad
+              r = \sqrt{x^2 + y^2 + z^2}
+              \]
+              \[
+              x = \rho\cos\phi = r\sin\theta\cos\phi
+              \]
+              \[
+              y = \rho\sin\phi = r\sin\theta\sin\phi
+              \]
+              \[
+              z = r\cos\theta
+              \]
+            </div>
+          </details>
+        </section>
+
+        <section id="vector" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Module pages 19, 23, 29, 35, 59, 63</span>
+            <span class="topic-tag">Gradient, divergence, curl, Laplacian</span>
+          </div>
+          <h2>2. Vector Calculus: What The Operators Physically Mean</h2>
+          <p>
+            These operators are the grammar of the whole chapter. If you understand their meaning physically, Maxwell equations stop feeling random.
+          </p>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Gradient</h3>
+              <p>
+                Gradient acts on a scalar field and points in the direction of fastest increase. Its magnitude tells how quickly the scalar changes.
+              </p>
+              <div class="latex">
+                \[
+                \nabla V
+                \]
+                <div class="latex-code">LaTeX: \(\nabla V\)</div>
+              </div>
+              <div class="exam-box">
+                In electrostatics, the electric field points toward decreasing potential:
+                \[
+                \vec{E} = - \nabla V
+                \]
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <h3>Divergence</h3>
+              <p>
+                Divergence measures how strongly a vector field behaves like a source or sink at a point.
+              </p>
+              <div class="latex">
+                \[
+                \nabla \cdot \vec{A}
+                \]
+              </div>
+              <div class="plain-box">
+                Positive divergence means more field leaves a tiny volume than enters it. Negative divergence means the opposite.
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <h3>Curl</h3>
+              <p>
+                Curl measures the local turning or swirling tendency of a vector field.
+              </p>
+              <div class="latex">
+                \[
+                \nabla \times \vec{A}
+                \]
+              </div>
+              <div class="plain-box">
+                If the field tries to rotate a tiny paddle wheel, the field has curl.
+              </div>
+            </div>
+
+            <div class="formula-card">
+              <h3>Laplacian</h3>
+              <p>
+                The Laplacian is the divergence of the gradient. It tells how the value at one point compares with nearby values.
+              </p>
+              <div class="latex">
+                \[
+                \nabla^2 V = \nabla \cdot (\nabla V)
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h3>Cartesian formulas you should know first</h3>
+            <div class="latex">
+              \[
+              \nabla V = \frac{\partial V}{\partial x}\hat{a}_x +
+              \frac{\partial V}{\partial y}\hat{a}_y +
+              \frac{\partial V}{\partial z}\hat{a}_z
+              \]
+              \[
+              \nabla \cdot \vec{A} =
+              \frac{\partial A_x}{\partial x} +
+              \frac{\partial A_y}{\partial y} +
+              \frac{\partial A_z}{\partial z}
+              \]
+              \[
+              \nabla^2 V =
+              \frac{\partial^2 V}{\partial x^2} +
+              \frac{\partial^2 V}{\partial y^2} +
+              \frac{\partial^2 V}{\partial z^2}
+              \]
+            </div>
+          </div>
+
+          <div class="warn-box">
+            <strong>Important:</strong> the operator meanings never change, but their coordinate formulas do change because geometry changes.
+          </div>
+        </section>
+
+        <section id="electrostatics" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Module pages 37-59, 84-87</span>
+            <span class="topic-tag">Field, flux, Gauss law</span>
+          </div>
+          <h2>3. Electrostatics: Charges Create Fields</h2>
+          <p>
+            Electrostatics studies stationary charges. A charge produces an electric field, and that field exerts force on another charge.
+          </p>
+
+          <div class="explain-grid">
+            <div class="lesson-card">
+              <h3>Electric field definition</h3>
+              <p>
+                Electric field is force per unit positive test charge.
+              </p>
+              <div class="latex">
+                \[
+                \vec{E} = \frac{\vec{F}}{q}
+                \]
+              </div>
+              <p class="small">Units: \( \text{N/C} \) or \( \text{V/m} \).</p>
+            </div>
+
+            <div class="lesson-card">
+              <h3>Coulomb's law</h3>
+              <p>
+                The field of a point charge spreads radially and falls as the inverse square of distance.
+              </p>
+              <div class="latex">
+                \[
+                \vec{E} = \frac{1}{4\pi\epsilon_0}\frac{q}{r^2}\hat{a}_r
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="plain-box">
+            <strong>Why \(1/r^2\)?</strong> Because the same field lines spread over a sphere whose area grows as \(4\pi r^2\). More area means weaker field density.
+          </div>
+
+          <div class="formula-card">
+            <h3>Electric flux and its meaning</h3>
+            <p>
+              Flux measures how much electric field passes through a surface. It is not just the field strength. It also depends on direction and area.
+            </p>
+            <div class="latex">
+              \[
+              d\Phi_E = \vec{E}\cdot d\vec{S}
+              \]
+              \[
+              \Phi_E = \int \vec{E}\cdot d\vec{S}
+              \]
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h3>Gauss law</h3>
+            <p>
+              Gauss law says that the net electric flux through a closed surface depends only on the total charge enclosed by that surface.
+            </p>
+            <div class="latex">
+              \[
+              \oint \vec{E}\cdot d\vec{S} = \frac{Q_{\text{enclosed}}}{\epsilon_0}
+              \]
+              \[
+              \nabla\cdot\vec{E} = \frac{\rho_v}{\epsilon_0}
+              \]
+            </div>
+            <div class="exam-box">
+              <strong>Plain wording for exams:</strong> the total electric flux emerging from a closed surface is equal to the net charge enclosed divided by the permittivity of free space.
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Geometry</th>
+                <th>Best Gaussian surface</th>
+                <th>Final result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Point charge or spherical shell</td>
+                <td>Sphere</td>
+                <td>\( E = \dfrac{q}{4\pi\epsilon_0 r^2} \)</td>
+              </tr>
+              <tr>
+                <td>Infinite line charge \( \lambda \)</td>
+                <td>Cylinder</td>
+                <td>\( E = \dfrac{\lambda}{2\pi\epsilon_0 r} \)</td>
+              </tr>
+              <tr>
+                <td>Infinite plane sheet \( \sigma \)</td>
+                <td>Pillbox</td>
+                <td>\( E = \dfrac{\sigma}{2\epsilon_0} \)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="warn-box">
+            <strong>Do not misuse Gauss law:</strong> it is always true, but it is only useful for calculation when symmetry lets you treat \(E\) as constant on the chosen surface or at least easy to factor out.
+          </div>
+
+          <div class="good-box">
+            <strong>Conductors in electrostatic equilibrium:</strong> inside a conductor, \( \vec{E}=0 \). Excess charge stays on the surface. The field just outside the surface is normal to it.
+          </div>
+        </section>
+
+        <section id="potential" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Module pages 60-83</span>
+            <span class="topic-tag">Potential, Poisson, Laplace</span>
+          </div>
+          <h2>4. Potential: Often Easier Than Solving For Field Directly</h2>
+          <p>
+            Potential is scalar, so many problems become simpler if you first solve for \(V\) and then obtain the electric field from it.
+          </p>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Potential and field</h3>
+              <div class="latex">
+                \[
+                \vec{E} = -\nabla V
+                \]
+                \[
+                V = -\int \vec{E}\cdot d\vec{l}
+                \]
+              </div>
+              <p>
+                The minus sign means the field points toward decreasing potential.
+              </p>
+            </div>
+
+            <div class="formula-card">
+              <h3>Conservative nature</h3>
+              <p>
+                In electrostatics, the work done around a closed path is zero.
+              </p>
+              <div class="latex">
+                \[
+                \oint \vec{E}\cdot d\vec{l} = 0
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Poisson equation</h3>
+              <p>Use this in regions where charge exists.</p>
+              <div class="latex">
+                \[
+                \nabla^2 V = -\frac{\rho_v}{\epsilon_0}
+                \]
+              </div>
+            </div>
+            <div class="formula-card">
+              <h3>Laplace equation</h3>
+              <p>Use this in charge-free regions.</p>
+              <div class="latex">
+                \[
+                \nabla^2 V = 0
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="plain-box">
+            <strong>Deep idea:</strong> the differential equation tells you the family of possible solutions, but the actual physical answer comes from the boundary conditions.
+          </div>
+
+          <div class="explain-grid">
+            <div class="lesson-card">
+              <h3>Parallel plate capacitor</h3>
+              <p>
+                Here the potential changes only with one straight coordinate, so the solution is linear.
+              </p>
+              <div class="latex">
+                \[
+                \frac{d^2V}{dz^2} = 0
+                \quad \Rightarrow \quad
+                V(z) = Az + B
+                \]
+                \[
+                V(0)=0,\;V(d)=V_a
+                \quad \Rightarrow \quad
+                V(z) = \frac{V_a}{d}z
+                \]
+                \[
+                \vec{E} = -\frac{V_a}{d}\hat{a}_z
+                \]
+              </div>
+            </div>
+            <div class="lesson-card">
+              <h3>Coaxial capacitor</h3>
+              <p>
+                Now the geometry is cylindrical, so the potential changes with \( \rho \), not linearly with distance.
+              </p>
+              <div class="latex">
+                \[
+                \frac{1}{\rho}\frac{d}{d\rho}\left(\rho\frac{dV}{d\rho}\right)=0
+                \]
+                \[
+                V(\rho) = A\ln\rho + B
+                \]
+              </div>
+            </div>
+            <div class="lesson-card">
+              <h3>Outside a conducting sphere</h3>
+              <p>
+                Spherical symmetry means \( V = V(r) \).
+              </p>
+              <div class="latex">
+                \[
+                \frac{1}{r^2}\frac{d}{dr}\left(r^2\frac{dV}{dr}\right)=0
+                \]
+                \[
+                V(r)=A+\frac{B}{r}
+                \]
+              </div>
+            </div>
+            <div class="lesson-card">
+              <h3>How to think during exams</h3>
+              <ol class="steps">
+                <li>Identify symmetry.</li>
+                <li>Choose the correct coordinate system.</li>
+                <li>Reduce Laplace equation to one variable.</li>
+                <li>Integrate.</li>
+                <li>Apply boundary conditions carefully.</li>
+                <li>Use \( \vec{E}=-\nabla V \) if field is asked.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="magnetism" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Module pages 88-105</span>
+            <span class="topic-tag">Magnetostatics and Maxwell</span>
+          </div>
+          <h2>5. Magnetism: Current Creates Magnetic Field</h2>
+          <p>
+            Electric charges at rest give electrostatics. Electric charges in motion give magnetism. This is the entry point to Biot-Savart law, Ampere law, and later Maxwell equations.
+          </p>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Field quantities</h3>
+              <div class="latex">
+                \[
+                \vec{B} = \mu \vec{H}
+                \]
+              </div>
+              <p>
+                \( \vec{B} \) is magnetic flux density and \( \vec{H} \) is magnetic field intensity.
+              </p>
+            </div>
+            <div class="formula-card">
+              <h3>Biot-Savart law</h3>
+              <p>
+                This tells the magnetic field due to a current element.
+              </p>
+              <div class="latex">
+                \[
+                d\vec{B} = \frac{\mu_0}{4\pi}\frac{I\,d\vec{l}\times\hat{a}_r}{r^2}
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Gauss law for magnetism</h3>
+              <div class="latex">
+                \[
+                \oint \vec{B}\cdot d\vec{S} = 0
+                \]
+                \[
+                \nabla\cdot\vec{B}=0
+                \]
+              </div>
+              <p>No magnetic monopoles.</p>
+            </div>
+            <div class="formula-card">
+              <h3>Ampere law</h3>
+              <div class="latex">
+                \[
+                \oint \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{enc}}
+                \]
+                \[
+                \nabla\times\vec{B} = \mu_0\vec{J}
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h3>Why Maxwell had to modify Ampere law</h3>
+            <p>
+              The original Ampere law works for steady current, but it fails for time-varying electric fields. To preserve charge conservation, Maxwell added displacement current.
+            </p>
+            <div class="latex">
+              \[
+              \nabla\cdot\vec{J} = -\frac{\partial \rho}{\partial t}
+              \]
+              \[
+              \nabla\times\vec{B} = \mu_0\vec{J} + \mu_0\epsilon_0\frac{\partial \vec{E}}{\partial t}
+              \]
+            </div>
+          </div>
+
+          <details open>
+            <summary>All four Maxwell equations</summary>
+            <div class="latex">
+              \[
+              \nabla\cdot\vec{E} = \frac{\rho}{\epsilon_0}
+              \]
+              \[
+              \nabla\cdot\vec{B} = 0
+              \]
+              \[
+              \nabla\times\vec{E} = -\frac{\partial \vec{B}}{\partial t}
+              \]
+              \[
+              \nabla\times\vec{B} = \mu_0\vec{J} + \mu_0\epsilon_0\frac{\partial \vec{E}}{\partial t}
+              \]
+            </div>
+          </details>
+        </section>
+
+        <section id="waves" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Module pages 107-130</span>
+            <span class="topic-tag">Poynting vector and EM waves</span>
+          </div>
+          <h2>6. Electromagnetic Waves: Maxwell Predicts Light</h2>
+          <p>
+            In free space, where there are no free charges and no currents, a changing electric field creates a magnetic field and a changing magnetic field creates an electric field.
+            This self-sustaining process becomes an electromagnetic wave.
+          </p>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Free-space conditions</h3>
+              <div class="latex">
+                \[
+                \rho = 0, \qquad \vec{J} = 0
+                \]
+              </div>
+            </div>
+            <div class="formula-card">
+              <h3>Wave equations</h3>
+              <div class="latex">
+                \[
+                \nabla^2\vec{E} = \mu_0\epsilon_0\frac{\partial^2 \vec{E}}{\partial t^2}
+                \]
+                \[
+                \nabla^2\vec{B} = \mu_0\epsilon_0\frac{\partial^2 \vec{B}}{\partial t^2}
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="plain-box">
+            <strong>Most important physical conclusion:</strong> light is electromagnetic in nature.
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Wave speed</h3>
+              <div class="latex">
+                \[
+                c = \frac{1}{\sqrt{\mu_0\epsilon_0}}
+                \]
+              </div>
+            </div>
+            <div class="formula-card">
+              <h3>Transverse nature</h3>
+              <p>
+                In a plane EM wave, the electric field, magnetic field, and direction of propagation are mutually perpendicular.
+              </p>
+              <div class="latex">
+                \[
+                \vec{E}\perp\vec{B}, \qquad \vec{E}\perp\vec{k}, \qquad \vec{B}\perp\vec{k}
+                \]
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-card">
+            <h3>Standard plane-wave form</h3>
+            <div class="latex">
+              \[
+              \vec{E} = E_0\sin(kx-\omega t)\hat{a}_y
+              \]
+              \[
+              \vec{B} = B_0\sin(kx-\omega t)\hat{a}_z
+              \]
+              \[
+              \frac{E_0}{B_0} = c
+              \]
+            </div>
+          </div>
+
+          <div class="formula-grid">
+            <div class="formula-card">
+              <h3>Poynting vector</h3>
+              <p>
+                This gives energy flow per unit area per unit time.
+              </p>
+              <div class="latex">
+                \[
+                \vec{S} = \frac{1}{\mu_0}\vec{E}\times\vec{B}
+                \]
+              </div>
+            </div>
+            <div class="formula-card">
+              <h3>Intensity and energy density</h3>
+              <div class="latex">
+                \[
+                I = \langle S \rangle = \frac{1}{2}\epsilon_0 c E_0^2
+                \]
+                \[
+                \langle u_E \rangle = \frac{1}{4}\epsilon_0 E_0^2
+                \]
+                \[
+                \langle u_B \rangle = \frac{1}{4\mu_0}B_0^2
+                \]
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="solved" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Module questions</span>
+            <span class="topic-tag">Fully worked solutions</span>
+          </div>
+          <h2>7. Solutions Of The Questions Found In The Module</h2>
+
+          <div class="question-grid">
+            <div class="question-card">
+              <h3>Q1. Does \( V = 2(x^2-y^2+z) \) satisfy Laplace's equation?</h3>
+              <p>We check whether \( \nabla^2 V = 0 \).</p>
+              <div class="latex">
+                \[
+                \nabla^2 V = \frac{\partial^2 V}{\partial x^2} + \frac{\partial^2 V}{\partial y^2} + \frac{\partial^2 V}{\partial z^2}
+                \]
+              </div>
+              <ol class="steps">
+                <li>\( \dfrac{\partial V}{\partial x} = 4x \Rightarrow \dfrac{\partial^2 V}{\partial x^2} = 4 \)</li>
+                <li>\( \dfrac{\partial V}{\partial y} = -4y \Rightarrow \dfrac{\partial^2 V}{\partial y^2} = -4 \)</li>
+                <li>\( \dfrac{\partial V}{\partial z} = 2 \Rightarrow \dfrac{\partial^2 V}{\partial z^2} = 0 \)</li>
+                <li>So \( \nabla^2V = 4-4+0 = 0 \)</li>
+              </ol>
+              <div class="good-box"><strong>Answer:</strong> Yes, it satisfies Laplace's equation.</div>
+            </div>
+
+            <div class="question-card">
+              <h3>Q2. Potential outside a conducting sphere of radius \(R\)</h3>
+              <p>Given \( V=V_0 \) at \( r=R \) and \( V=0 \) at \( r\to\infty \).</p>
+              <ol class="steps">
+                <li>Outside the sphere there is no charge, so use \( \nabla^2V = 0 \).</li>
+                <li>For spherical symmetry, the solution is:
+                  <div class="latex-inline">
+                    \[
+                    V(r)=A+\frac{B}{r}
+                    \]
+                  </div>
+                </li>
+                <li>At \( r\to\infty \), \(V\to0\), so \(A=0\).</li>
+                <li>At \( r=R \), \(V_0=B/R\), so \(B=V_0R\).</li>
+              </ol>
+              <div class="latex">
+                \[
+                V(r)=\frac{V_0R}{r}, \qquad r\ge R
+                \]
+                \[
+                \vec{E} = -\frac{dV}{dr}\hat{a}_r = \frac{V_0R}{r^2}\hat{a}_r
+                \]
+              </div>
+            </div>
+
+            <div class="question-card">
+              <h3>Q3. Find the flux for \( \vec{B}=\dfrac{1}{r}\cos\phi\,\hat{a}_r \)</h3>
+              <p>Surface: \( -\dfrac{\pi}{4} &lt; \phi \le \dfrac{\pi}{4} \), \( 0\le z\le2 \), constant \(r\) surface.</p>
+              <ol class="steps">
+                <li>For constant \(r\) in cylindrical geometry:
+                  <div class="latex-inline">
+                    \[
+                    d\vec{S}=r\,d\phi\,dz\,\hat{a}_r
+                    \]
+                  </div>
+                </li>
+                <li>Then:
+                  <div class="latex-inline">
+                    \[
+                    \vec{B}\cdot d\vec{S} = \frac{1}{r}\cos\phi \cdot r\,d\phi\,dz = \cos\phi\,d\phi\,dz
+                    \]
+                  </div>
+                </li>
+                <li>Now integrate:
+                  <div class="latex-inline">
+                    \[
+                    \Phi = \int_0^2 \int_{-\pi/4}^{\pi/4}\cos\phi\,d\phi\,dz
+                    \]
+                    \[
+                    = \int_0^2 \left[\sin\phi\right]_{-\pi/4}^{\pi/4} dz
+                    = \int_0^2 \left(\frac{\sqrt{2}}{2}+\frac{\sqrt{2}}{2}\right)dz
+                    = \int_0^2 \sqrt{2}\,dz
+                    = 2\sqrt{2}
+                    \]
+                  </div>
+                </li>
+              </ol>
+              <div class="good-box"><strong>Answer:</strong> \( \Phi = 2\sqrt{2}\,\text{Wb} \approx 2.83\,\text{Wb} \).</div>
+            </div>
+
+            <div class="question-card">
+              <h3>Q4. If \( \vec{H}=3\hat{a}_x+2\hat{a}_y \,\text{A/m} \), find \( \vec{B} \)</h3>
+              <ol class="steps">
+                <li>In free space,
+                  <div class="latex-inline">
+                    \[
+                    \vec{B}=\mu_0\vec{H}
+                    \]
+                  </div>
+                </li>
+                <li>Substitute \( \mu_0=4\pi\times10^{-7}\,\text{H/m} \).</li>
+              </ol>
+              <div class="latex">
+                \[
+                \vec{B}=4\pi\times10^{-7}(3\hat{a}_x+2\hat{a}_y)
+                \]
+                \[
+                \vec{B}\approx (3.77\hat{a}_x+2.51\hat{a}_y)\times10^{-6}\,\text{Wb/m}^2
+                \]
+              </div>
+            </div>
+
+            <div class="question-card">
+              <h3>Q5. Radio station example: find \(E_0\) and \(B_0\)</h3>
+              <p>Given average power \(P=50\,\text{kW}\) radiated over a hemisphere, distance \(R=100\,\text{km}\).</p>
+              <ol class="steps">
+                <li>Average intensity:
+                  <div class="latex-inline">
+                    \[
+                    I=\frac{P}{2\pi R^2}
+                    =\frac{5.0\times10^4}{2\pi(10^5)^2}
+                    \approx 7.96\times10^{-7}\,\text{W/m}^2
+                    \]
+                  </div>
+                </li>
+                <li>Use
+                  <div class="latex-inline">
+                    \[
+                    I=\frac{1}{2}\epsilon_0 c E_0^2
+                    \]
+                  </div>
+                </li>
+                <li>So
+                  <div class="latex-inline">
+                    \[
+                    E_0=\sqrt{\frac{2I}{\epsilon_0 c}}
+                    \approx 2.45\times10^{-2}\,\text{V/m}
+                    \]
+                  </div>
+                </li>
+                <li>Then
+                  <div class="latex-inline">
+                    \[
+                    B_0=\frac{E_0}{c}\approx 8.16\times10^{-11}\,\text{T}
+                    \]
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="question-card">
+              <h3>Q6. Average energy densities for the same radio station</h3>
+              <ol class="steps">
+                <li>Electric energy density:
+                  <div class="latex-inline">
+                    \[
+                    \langle u_E\rangle = \frac{1}{4}\epsilon_0 E_0^2
+                    \]
+                  </div>
+                </li>
+                <li>Magnetic energy density:
+                  <div class="latex-inline">
+                    \[
+                    \langle u_B\rangle = \frac{1}{4\mu_0}B_0^2
+                    \]
+                  </div>
+                </li>
+                <li>Substitute the values from the previous example.</li>
+              </ol>
+              <div class="latex">
+                \[
+                \langle u_E\rangle \approx 1.33\times10^{-15}\,\text{J/m}^3
+                \]
+                \[
+                \langle u_B\rangle \approx 1.33\times10^{-15}\,\text{J/m}^3
+                \]
+              </div>
+              <div class="plain-box">
+                The equality of these two average values is a standard property of EM waves in free space.
+              </div>
+            </div>
+
+            <div class="question-card">
+              <h3>Q7. If \( \vec{E}=10\sin(2x-100t)\hat{a}_y \), find \( \vec{D}, \vec{B}, \vec{H} \)</h3>
+              <ol class="steps">
+                <li>The wave travels in the \(+x\) direction because the phase is \(2x-100t\).</li>
+                <li>
+                  \[
+                  \vec{D}=\epsilon_0\vec{E}
+                  =10\epsilon_0\sin(2x-100t)\hat{a}_y
+                  \]
+                </li>
+                <li>Use Faraday's law:
+                  \[
+                  \nabla\times\vec{E}=-\frac{\partial \vec{B}}{\partial t}
+                  \]
+                </li>
+                <li>Since \(E_y\) varies with \(x\),
+                  \[
+                  \nabla\times\vec{E}
+                  =\frac{\partial E_y}{\partial x}\hat{a}_z
+                  =20\cos(2x-100t)\hat{a}_z
+                  \]
+                </li>
+                <li>Matching the time derivative gives
+                  \[
+                  \vec{B}=\frac{1}{5}\sin(2x-100t)\hat{a}_z
+                  \]
+                </li>
+                <li>Finally,
+                  \[
+                  \vec{H}=\frac{\vec{B}}{\mu_0}
+                  =\frac{1}{5\mu_0}\sin(2x-100t)\hat{a}_z
+                  \]
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <section id="recall" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Night-before revision</span>
+            <span class="topic-tag">Quick recall sheet</span>
+          </div>
+          <h2>8. What You Must Be Able To Recall Without Thinking</h2>
+          <div class="memory-list">
+            <div class="memory-item"><strong>Choose geometry first.</strong> Point charge means spherical. Long wire means cylindrical. Flat plates mean Cartesian.</div>
+            <div class="memory-item"><strong>Electrostatic field:</strong> \( \vec{E}=-\nabla V \).</div>
+            <div class="memory-item"><strong>Gauss law:</strong> \( \oint \vec{E}\cdot d\vec{S}=Q_{\text{enc}}/\epsilon_0 \).</div>
+            <div class="memory-item"><strong>Poisson vs Laplace:</strong> \( \nabla^2V=-\rho/\epsilon_0 \), and if \( \rho=0 \), then \( \nabla^2V=0 \).</div>
+            <div class="memory-item"><strong>Inside conductor:</strong> \( \vec{E}=0 \).</div>
+            <div class="memory-item"><strong>Faraday law:</strong> \( \nabla\times\vec{E}=-\partial \vec{B}/\partial t \).</div>
+            <div class="memory-item"><strong>Ampere-Maxwell law:</strong> \( \nabla\times\vec{B}=\mu_0\vec{J}+\mu_0\epsilon_0\partial \vec{E}/\partial t \).</div>
+            <div class="memory-item"><strong>EM wave:</strong> \( \vec{E}\perp\vec{B}\perp\vec{k} \), and \( E/B=c \).</div>
+            <div class="memory-item"><strong>Poynting vector:</strong> \( \vec{S}=\dfrac{1}{\mu_0}\vec{E}\times\vec{B} \).</div>
+          </div>
+        </section>
+
+        <section id="selftest" class="panel searchable">
+          <div class="panel-head">
+            <span class="page-tag">Self-test</span>
+            <span class="topic-tag">Check understanding</span>
+          </div>
+          <h2>9. Quick Oral Test</h2>
+          <details>
+            <summary>Why is the minus sign present in \( \vec{E}=-\nabla V \)?</summary>
+            <p>Because electric field points in the direction in which potential decreases most rapidly, not where it increases.</p>
+          </details>
+          <details>
+            <summary>Why does \( \nabla\cdot\vec{B}=0 \)?</summary>
+            <p>Because isolated magnetic charges or monopoles do not exist in classical electromagnetism, so magnetic field lines form closed loops.</p>
+          </details>
+          <details>
+            <summary>When is Gauss law useful for calculation?</summary>
+            <p>When symmetry makes the magnitude or direction of the field simple on a closed surface.</p>
+          </details>
+          <details>
+            <summary>What is the difference between Poisson and Laplace equations?</summary>
+            <p>Poisson applies when charge is present in the region; Laplace applies when charge density is zero in the region.</p>
+          </details>
+          <details>
+            <summary>Why are EM waves transverse?</summary>
+            <p>Because Maxwell equations in free space imply \( \vec{k}\cdot\vec{E}=0 \) and \( \vec{k}\cdot\vec{B}=0 \), so both fields are perpendicular to the direction of propagation.</p>
+          </details>
+        </section>
+      </main>
+    </div>
+
+    <div class="footer">
+      Rebuilt to explain concepts more clearly and show formulas in LaTeX form.
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const searchable = [...document.querySelectorAll(".searchable")];
+
+    function normalize(text) {
+      return text.toLowerCase().replace(/\s+/g, " ").trim();
+    }
+
+    searchInput.addEventListener("input", () => {
+      const query = normalize(searchInput.value);
+      searchable.forEach((section) => {
+        const haystack = normalize(section.innerText);
+        section.classList.toggle("hidden-by-search", query && !haystack.includes(query));
+      });
+    });
+  </script>
+</body>
+</html>
